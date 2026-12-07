@@ -1,0 +1,2 @@
+# Seniorcuriositycapstone
+Senior Curiosity Capstone
