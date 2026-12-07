@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone Navigator | Flint Hill</title>
+<style>
+:root{color-scheme:light;--navy:#122c38;--green:#195b4f;--ink:#18323b;--muted:#4e6267;--line:#d5dfd9;--paper:#f3f5ee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:var(--green);text-underline-offset:3px}header{background:var(--navy);color:white;border-bottom:5px solid #acd5a9}header a{color:#d9f1d3}.wrap{max-width:1100px;margin:auto;padding:24px clamp(16px,4vw,46px)}.brand{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-weight:650;letter-spacing:.045em}h1{font:clamp(37px,7vw,72px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:36px 0 12px}h2,h3,p{margin:0 0 12px}.intro{color:#dfebe6;max-width:62ch}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px}nav{display:grid;align-content:start;gap:8px}button,input,select,textarea{font:inherit}button,.button{background:var(--green);color:white;border:1px solid transparent;border-radius:8px;padding:9px 13px;cursor:pointer;text-decoration:none;font-weight:650}nav button,.secondary{color:var(--ink);background:white;border-color:var(--line)}nav button{text-align:left}nav button[aria-current=true]{color:white;background:var(--green)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b67419;outline-offset:3px}.card{padding:clamp(14px,3vw,26px);background:white;border:1px solid var(--line);border-radius:14px;margin-bottom:15px}.next{background:#e1efdf;border-color:#bfd8bf}.eyebrow{font-size:.78rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--green)}.check{display:flex;align-items:start;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.check input{width:18px;height:18px;flex:none;accent-color:var(--green)}.field{display:grid;gap:5px;margin:13px 0;font-weight:650}input:not([type=checkbox]),textarea,select{width:100%;padding:8px;border:1px solid #879b93;border-radius:7px;color:var(--ink);background:white}textarea{min-height:95px;resize:vertical}.row,.links{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.row .field{flex:1 1 130px}.muted,small{color:var(--muted)}.error{color:#963720}.entry{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.entry p{white-space:pre-wrap}.stats{padding:12px;background:#edf4ec;border-radius:8px}.hidden,[hidden]{display:none!important}footer{border-top:1px solid var(--line);margin-top:10px}progress{width:100%;accent-color:var(--green)}@media(max-width:680px){.layout{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.daily-hours{overflow-x:auto;margin:14px 0}.daily-hours table{width:100%;border-collapse:collapse;text-align:right}.daily-hours caption{text-align:left;font-weight:700;margin-bottom:8px}.daily-hours th,.daily-hours td{padding:7px;border-bottom:1px solid var(--line)}.daily-hours th:first-child{text-align:left}</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><span>FLINT HILL · CLASS OF 2027</span><a href="https://sites.google.com/flinthill.org/seniorprojectguidebook/home" target="_blank" rel="noopener">Official guidebook ↗</a></div><h1>Capstone Navigator</h1><p class="intro">Plan your capstone and build your Google Sites portfolio as you go.</p></div></header>
+<main class="wrap">
+<noscript><p>This planner needs JavaScript. You can still use the official guidebook above.</p></noscript>
+<div class="card next"><div class="eyebrow">Your next step</div><h2 id="next"></h2><button id="jump" type="button">Go to step</button><div style="margin-top:10px"><label id="progressLabel" for="progress"></label><progress id="progress"></progress></div></div>
+<div class="card"><h2>Your Google Sites portfolio</h2><form id="portfolioLinkForm"><label class="field">Your Senior Project Google Site URL<input type="url" id="portfolioUrl" placeholder="https://sites.google.com/…" required></label><div class="row"><button type="submit">Save portfolio link</button><a id="openPortfolio" class="button" target="_blank" rel="noopener" hidden>Open my portfolio</a><button type="button" id="removePortfolio" class="secondary" hidden>Remove link</button></div><p id="portfolioStatus" role="status"></p></form><p>Use each stage’s portfolio checklist to see what goes on your site. Draft here, then paste your work into the school-provided portfolio and submit through the official process.</p><div class="links"><a href="https://sites.google.com/flinthill.org/seniorprojectguidebook/resources" target="_blank" rel="noopener">Portfolio video, rubric, and student checklist ↗</a><a href="https://sites.google.com/flinthill.org/l-wesley/home" target="_blank" rel="noopener">Previous student portfolio (school sign-in may be required) ↗</a></div></div>
+<details class="card"><summary><strong>Portfolio tabs at a glance</strong></summary>
+<ul><li><strong>Home</strong> · Project overview, why you chose it, how you found it, learning goals, and a Flint Hill Core Value connection.</li>
+<li><strong>Organization</strong> · Host organization, supervisor, responsibilities and expectations, and calendar.</li>
+<li><strong>Journal</strong> · Dated entries and reflections. The sample uses Day 1, 15-hour, midpoint, and final reflection headings. Follow the dates in your current portfolio and Team Leader instructions.</li>
+<li><strong>Evidence of Learning</strong> · Examples of skills you used during your project.</li>
+<li><strong>Resources and Google Forms</strong> · Use the current guidebook links for the rubric, checklist, and approval and midpoint forms.</li></ul></details>
+<div class="layout"><nav aria-label="Capstone stages" id="nav"></nav><div id="stages"></div></div>
+<footer class="card"><h2>Save or move your work</h2><p class="muted" id="storage">Work saves in this browser when storage is available. An embed and a direct tab may keep separate copies. Download a backup to move your work. Use your school portfolio and official forms for submissions.</p><div class="row"><button id="export" type="button">Download backup</button><button class="secondary" id="import" type="button">Restore backup</button><input type="file" id="file" accept=".json,application/json" hidden><a id="direct" target="_blank" rel="noopener">Open Navigator in a new tab ↗</a></div><div style="margin-top:12px">
+<button id="resetProgress" type="button" class="secondary" aria-expanded="false" aria-controls="resetConfirmation">Reset progress</button>
+<div id="resetConfirmation" class="stats" hidden>
+<p>This clears your checklist, notes, logged hours, portfolio link, proposal calendar, and presentation appointment in this browser view. Download a backup first if you want to keep a copy.</p>
+<div class="row"><button id="cancelReset" type="button" class="secondary">Cancel</button><button id="confirmReset" type="button">Clear all progress</button></div>
+</div>
+</div><p id="backupStatus" role="status"></p></footer>
+</main>
+<script>
+'use strict';
+const guide = 'https://sites.google.com/flinthill.org/seniorprojectguidebook/';
+const stages = [
+  {id:'explore', title:'Explore a placement', timing:'December–February · Advisory planning', intro:'Choose a career exploration or nonprofit service project. Start with something you want to learn and identify someone who could help you explore it.', tasks:['Confirm your faculty mentor and submit the Mentor Form','Choose a project direction and identify a potential placement','Contact a potential host and plan when to follow up'], links:[['Official Mentor Form and other forms','forms'],['Alumni connections, career tools, and service placements','resources']], fields:[['path','Project path',['Career exploration','Nonprofit service']],['interest','What do you want to learn?'],['outreach','Who could you contact, what will you ask, and when will you follow up?']]},
+  {id:'proposal', title:'Prepare your proposal', timing:'Due March 5, 2027 at 5 p.m. Eastern', intro:'Put your proposal on the Home tab and your calendar on the Organization tab of your personal portfolio. Use the official forms for approvals. Your Capstone Team makes the project approval decision.',tasks:['Draft your proposal and calendar on your portfolio','Confirm mentor proposal approval','Confirm parent proposal approval','Confirm supervisor proposal approval','Submit the proposal and calendar','Confirm approval from your Capstone Team'],links:[['Proposal approval forms','forms'],['Official timeline','timeline'],['Project guidelines and exceptions','guidelines']],fields:[['goal','What will you do, what will you learn, and what evidence will show progress?'],['projectTitle','What is your project title?'],['why','Why did you choose this project?'],['how','How did you find the placement?'],['coreValue','Which Flint Hill Core Value connects to your project, and how?'],['host','What does your host organization do?'],['supervisor','Who is your site supervisor and what is their role?'],['responsibilities','What work and expectations did you agree on with your supervisor?'],['calendar','How will you schedule 50 hours around school, AP exams, and other commitments?']]},
+  {id:'work',title:'Log work and reflect',timing:'May 4–June 3, 2027 · Regular project window',intro:'Aim for at least 50 project hours, including at least 40 in person. Up to 10 virtual hours count. Schedule your mentor meeting near 25 hours. Copy journal material into your portfolio and complete your final reflection on your last work day.',tasks:['Complete service-hour requirements before starting','Meet with your faculty mentor and confirm the mentor filed the midpoint form','Update the portfolio journal and complete your final reflection'],links:[['Midpoint meeting and travel forms','forms'],['Hour rules and early-work exceptions','guidelines']],fields:[['dayOne','Day 1 · What did you do, and what surprised you?'],['hourFifteen','15 hours · What skill are you developing, and what needs more practice?'],['midpoint','Midpoint · What progress will you discuss with your mentor, and what will you adjust?'],['reflection','Final reflection · What changed in your thinking, and what specific moment shows it?']]},
+  {id:'evidence',title:'Document your learning',timing:'Portfolio · Evidence of Learning',intro:'Choose specific examples from your project that show how you developed and used these skills.',tasks:['Add evidence of your learning to your portfolio'],links:[['Official rubric and portfolio resources','resources']],fields:[['evidence','Which experience, artifact, or feedback will you discuss, and what did it teach you?'],['selfDirected','Self-directed learning · What did you learn or pursue on your own?'],['problemSolving','Problem solving · What problem did you face and how did you respond?'],['leadership','Leadership · When did you take initiative or support others?'],['communication','Effective communication · How did you adapt what you said or wrote for your audience?'],['citizenship','Ethical citizenship · How did you act responsibly in your workplace or community?'],['integrity','Lead and Support with Integrity · What choice showed integrity?']]},
+  {id:'presentation', title:'Presentation', timing:'In person · Assigned by your Team Leader · Through June 9, 2027',
+   intro:'Present your project experience and what you learned to the Capstone Committee. Plan for 15–20 minutes of presentation and about 5 minutes of questions. The presentation will be stopped at 20 minutes.',
+   tasks:['Review the rubric and final presentation checklist','Review and rehearse the presentation with your faculty mentor and on-site supervisor','Submit your finished portfolio and journal at least 24 hours before presenting','Send your presentation electronically to your Team Leader at least 2 hours before presenting','Arrive at least 15 minutes early to set up, in business attire and appropriate dress shoes'],
+   links:[['Presentation guidelines','guidelines'],['Rubric and presentation checklist','resources'],['Official timeline','timeline']], fields:[]}
+];
+const portfolio = {
+  explore: {destination:'Planning for Home', directions:'Use your notes to record what you want to learn and why the placement interests you. Submit the Mentor Form through the guidebook. Save these notes for your proposal after you have a project direction.', drafts:[['Project idea',()=>notesBlock([['Project path','path'],['What I want to learn','interest']])]]},
+  proposal: {destination:'Home and Organization', directions:'On Home, add your project proposal. On Organization, add your project calendar. The guidebook lists both as due March 5 at 5 p.m. Eastern. Use the official forms for proposal approvals.', drafts:[['Home · Proposal',()=>notesBlock([['Project title','projectTitle'],['Project path','path'],['Why I chose this project','why'],['How I found this project','how'],['My goals for this project','goal'],['Core Value connection','coreValue']])],['Organization · Host and calendar',()=>notesBlock([['Host organization','host'],['Supervisor','supervisor'],['Responsibilities and expectations','responsibilities'],['Calendar','calendar']])+'\n\n'+calendarText(state.calendar)]]},
+  work: {destination:'Journal and final reflection', directions:'Transfer your dated journal entries to the portfolio as you work. Journal due dates depend on your start date. The Day 1, 15-hour, and midpoint prompts mirror the sample portfolio headings. Use your current instructions for required checkpoints. Complete your final reflection on your last work day. Your faculty mentor submits the midpoint form separately.', drafts:[['Journal · Dated entries',journalDraft],['Journal · Checkpoint reflections',()=>notesBlock([['Day 1 reflection','dayOne'],['15-hour reflection','hourFifteen'],['Midpoint reflection','midpoint']])],['Final reflection',()=>notesBlock([['What changed in my thinking','reflection']])]]},
+  evidence: {destination:'Evidence of Learning', directions:'Use the sample skill headings as prompts and check the current rubric for what to include.', drafts:[['Evidence of Learning',()=>notesBlock([['Experience, artifact, or feedback','evidence'],['Self-Directed Learning','selfDirected'],['Problem Solving','problemSolving'],['Leadership','leadership'],['Effective Communication','communication'],['Ethical Citizenship','citizenship'],['Lead and Support with Integrity','integrity']])]]}
+};
+const $ = id => document.getElementById(id);
+const key = 'flint-hill-capstone-2027-v1';
+const blank = () => ({version:1, done:{}, notes:{}, hours:[], portfolioUrl:"", calendar:[], presentation:""});
+let state = blank();
+try {const raw=localStorage.getItem(key); if(raw) state=validate(JSON.parse(raw)); localStorage.setItem(key,JSON.stringify(state));} catch {storageUnavailable();}
+let active = firstStep()?.stage.id || 'presentation';
+function storageUnavailable() {$('storage').textContent='Browser saving is unavailable. Download a backup before leaving and restore it next time. Official submissions go through your portfolio and forms.';}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{storageUnavailable();} updateProgress();}
+function taskId(stage,index){return stage.id+'-'+index;}
+function firstStep(){
+  for(const stage of stages){
+    const index=stage.tasks.findIndex((_,i)=>!state.done[taskId(stage,i)]);
+    if(index>=0)return {stage,label:stage.tasks[index]};
+    if(stage.id==='work'&&!hourTotals().ready)return {stage,label:'Log the remaining eligible project hours'};
+  }
+}
+function updateProgress(){
+  const step=firstStep();
+  $('next').textContent=step?.label || 'Your planning checklist is complete';
+  $('jump').hidden=!step;
+  const total=stages.reduce((n,s)=>n+s.tasks.length,0)+1;
+  const done=stages.reduce((n,s)=>n+s.tasks.filter((_,i)=>state.done[taskId(s,i)]).length,0)+Number(hourTotals().ready);
+  $('progress').max=total;
+  $('progress').value=done;
+  $('progressLabel').textContent=done+' of '+total+' planning milestones complete';
+}
+function node(tag, value, className){
+  const item=document.createElement(tag);
+  if(value)item.textContent=value;
+  if(className)item.className=className;
+  return item;
+}
+function showStage(id,focus=false){
+  active=id;
+  for(const stage of stages){
+    $(stage.id).hidden=stage.id!==id;
+    $('nav-'+stage.id).setAttribute('aria-current',String(stage.id===id));
+  }
+  if(focus)$(id+'-title').focus();
+}
+function render(){
+  renderPortfolioLink();
+  $('nav').replaceChildren();
+  $('stages').replaceChildren();
+  for(const stage of stages){
+    const button=node('button',stage.title);
+    button.id='nav-'+stage.id;
+    button.onclick=()=>showStage(stage.id,true);
+    $('nav').append(button);
+    const section=node('section');
+    section.id=stage.id;
+    section.setAttribute('aria-labelledby',stage.id+'-title');
+    const card=node('div','','card');
+    const title=node('h2',stage.title);
+    title.id=stage.id+'-title';
+    title.tabIndex=-1;
+    card.append(node('p',stage.timing,'eyebrow'),title,node('p',stage.intro));
+    for(const [index,task] of stage.tasks.entries()){
+      const label=node('label','','check');
+      const check=node('input');
+      check.type='checkbox';
+      const id=taskId(stage,index);
+      check.checked=Boolean(state.done[id]);
+      check.onchange=()=>{state.done[id]=check.checked;save();};
+      label.append(check,node('span',task));
+      card.append(label);
+    }
+    const links=node('p','','links');
+    links.style.marginTop='16px';
+    for(const [label,path] of stage.links){
+      const a=node('a',label+' ↗');
+      a.href=guide+path;
+      a.target='_blank';
+      a.rel='noopener';
+      links.append(a);
+    }
+    card.append(links);
+    section.append(card);
+    if(stage.id==='proposal')section.append(calendarPanel());
+    if(stage.id==='work')section.append(hoursPanel());
+    if(stage.id==='evidence')section.append(journalDeadlinePanel());
+    if(stage.id==='presentation'){
+      section.prepend(presentationSchedulePanel());
+      $('stages').append(section);
+      continue;
+    }
+    const planner=node('div','','card');
+    planner.append(node('h3','Your planning notes'));
+    for(const [id,prompt,options] of stage.fields){
+      const label=node('label',prompt,'field');
+      const input=node(options?'select':'textarea');
+      if(options){
+        input.add(new Option('Choose a path',''));
+        for(const option of options)input.add(new Option(option,option));
+      }else input.maxLength=5000;
+      input.value=state.notes[id] || '';
+      input.oninput=()=>{state.notes[id]=input.value;save();};
+      label.append(input);
+      planner.append(label);
+    }
+    section.append(planner,portfolioPanel(stage.id));
+    $('stages').append(section);
+  }
+  updateProgress();
+  showStage(active);
+  updatePresentationDeadlines();
+}
+function notesBlock(fields){
+  return fields.flatMap(([label,id])=>{
+    const note=state.notes[id]?.trim();
+    return note ? [label+'\n'+note] : [];
+  }).join('\n\n');
+}
+function journalDraft(){
+  return [...state.hours].filter(entry=>entry.note.trim()).sort((a,b)=>a.date.localeCompare(b.date))
+    .map(entry=>entry.date+' · '+entry.amount+' h · '+(entry.mode==='onsite'?'In person':'Virtual')+'\n'+entry.note.trim())
+    .join('\n\n');
+}
+function portfolioPanel(stageId){
+  const {destination,directions,drafts}=portfolio[stageId];
+  const card=node('section','','card');
+  card.append(node('p','What goes on your site','eyebrow'),node('h3',destination),node('p',directions));
+  const actions=node('div','','row');
+  const label=node('label','Draft from your notes','field');
+  label.hidden=true;
+  const output=node('textarea');
+  output.readOnly=true;
+  label.append(output);
+  const status=node('p');
+  status.setAttribute('role','status');
+  for(const [title,getDraft] of drafts){
+    const button=node('button','Prepare '+title,'secondary');
+    button.type='button';
+    button.onclick=()=>{
+      const draft=getDraft();
+      label.hidden=!draft;
+      output.value=draft;
+      status.textContent=draft?'Draft selected. Copy it and paste it into the matching part of your Google Site.':'Add your notes above, then prepare the draft again.';
+      if(draft){output.focus();output.select();}
+    };
+    actions.append(button);
+  }
+  card.append(actions,label,status);
+  return card;
+}
+function presentationInstant(value){
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))return null;
+  const [date,time]=value.split('T');
+  if(!validDate(date)||!Number.isFinite(timeMinutes(time)))return null;
+  const wall=Date.parse(value+'Z');
+  const clock=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  for(const offset of [4,5]){
+    const instant=new Date(wall+offset*3600000);
+    const p=Object.fromEntries(clock.formatToParts(instant).map(({type,value})=>[type,value]));
+    if(p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute===value)return instant;
+  }
+  return null;
+}
+function presentationDeadline(minutesBefore){
+  const instant=presentationInstant(state.presentation);
+  if(!instant)return '';
+  const deadline=new Date(+instant-minutesBefore*60000);
+  const formatted=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',dateStyle:'full',timeStyle:'short'}).format(deadline);
+  return formatted+' Eastern';
+}
+function updatePresentationDeadlines(){
+  for(const [id,minutes,empty] of [
+    ['journalDeadline',1440,'Enter your assigned date and time on the Presentation tab to see this deadline.'],
+    ['portfolioDeadline',1440,''],
+    ['slidesDeadline',120,''],
+    ['arrivalTime',15,'']
+  ]){
+    const output=$(id);
+    if(!output)continue;
+    const value=presentationDeadline(minutes);
+    output.textContent=value||empty;
+    if(id!=='journalDeadline')output.parentElement.hidden=!value;
+  }
+}
+function journalDeadlinePanel(){
+  const card=node('section','','card');
+  const due=node('p',presentationDeadline(1440)||'Enter your assigned date and time on the Presentation tab to see this deadline.','stats');
+  due.id='journalDeadline';
+  due.setAttribute('role','status');
+  card.append(node('h3','Journal due date'),due,node('p','Submit your journal with your polished portfolio at least 24 hours before your assigned presentation.'));
+  const button=node('button','Go to Presentation','secondary');
+  button.type='button';
+  button.onclick=()=>showStage('presentation',true);
+  card.append(button);
+  return card;
+}
+function presentationSchedulePanel(){
+  const card=node('section','','card');
+  card.innerHTML='<h3>Your assigned presentation</h3><label class="field">Presentation date and time (Eastern)<input type="datetime-local" id="scheduledPresentation"></label>'+
+    '<button type="button" id="clearPresentation" class="secondary">Clear date and time</button><p data-presentation-status role="status"></p>'+
+    '<ul><li hidden>Portfolio and journal due · <strong id="portfolioDeadline"></strong></li>'+
+    '<li hidden>Send your presentation by · <strong id="slidesDeadline"></strong></li>'+
+    '<li hidden>Arrive by · <strong id="arrivalTime"></strong></li></ul>';
+  const input=card.querySelector('input');
+  const clear=card.querySelector('#clearPresentation');
+  const status=card.querySelector('[data-presentation-status]');
+  input.value=state.presentation;
+  clear.hidden=!state.presentation;
+  function saveAppointment(value){
+    if(value&&!presentationInstant(value)){
+      status.textContent='Enter a valid date and time in Eastern time.';
+      return;
+    }
+    state.presentation=value;
+    save();
+    clear.hidden=!value;
+    updatePresentationDeadlines();
+    status.textContent=value?'Presentation date and time saved.':'Presentation date and time cleared.';
+  }
+  input.onchange=()=>{if(!input.validity.badInput)saveAppointment(input.value);};
+  clear.onclick=()=>{input.value='';input.focus();saveAppointment('');};
+  return card;
+}
+function validDate(date){
+  if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
+  const time=new Date(date);
+  return Number.isFinite(+time)&&time.toISOString().slice(0,10)===date;
+}
+function validEntry(entry){
+  return entry && validDate(entry.date) && Number.isFinite(entry.amount) && entry.amount>=0.25 &&
+    entry.amount<=24 && Number.isInteger(entry.amount*4) && ['onsite','virtual'].includes(entry.mode) &&
+    typeof entry.note==='string' && entry.note.length<=1000 && typeof entry.early==='boolean';
+}
+function eligible(entry){
+  if(entry.date==='2027-05-25'||entry.date>'2027-06-03')return false;
+  if(entry.date>='2027-05-04')return true;
+  return entry.date>='2027-01-01' && entry.early;
+}
+function hourTotals(){
+  let onsite=0,virtual=0,early=0;
+  const days=new Map();
+  for(const entry of [...state.hours].sort((a,b)=>a.date.localeCompare(b.date))){
+    const day=days.get(entry.date) || {onsite:0,virtual:0,counted:0};
+    days.set(entry.date,day);
+    day[entry.mode]+=entry.amount;
+    if(!eligible(entry))continue;
+    const isEarly=entry.date<'2027-05-04';
+    const amount=isEarly ? Math.min(entry.amount,25-early) : entry.amount;
+    if(isEarly)early+=amount;
+    if(entry.mode==='onsite'){
+      onsite+=amount;
+      day.counted+=amount;
+    }else{
+      day.counted+=Math.min(amount,Math.max(0,10-virtual));
+      virtual+=amount;
+    }
+  }
+  const total=onsite+Math.min(virtual,10);
+  return {onsite,virtual,total,early,days,ready:total>=50&&onsite>=40};
+}
+function hoursPanel(){
+  const card=node('div','','card');
+  card.innerHTML=`<h3>Project hours and journal notes</h3>
+  <p class="stats" id="hourStats" role="status"></p><div class="daily-hours" id="dailyHours"></div>
+  <p class="muted">Early hours count here only if you confirm this entry occurred during school spring break and was approved. The tracker caps approved early hours at 25 and virtual hours at 10. Check any travel exception with your Team Leader.</p>
+  <form id="hourForm"><div class="row">
+  <label class="field">Work date<input name="date" type="date" required></label>
+  <label class="field">Hours<input name="amount" type="number" min=".25" max="24" step=".25" required></label>
+  <label class="field">Location<select name="mode"><option value="onsite">In person</option><option value="virtual">Virtual</option></select></label></div>
+  <label class="check"><input name="early" type="checkbox"> This entry was during spring break and approved for early hours.</label>
+  <label class="field">Journal note<textarea name="note" maxlength="1000" placeholder="What did you do? What did you notice or learn?"></textarea></label>
+  <div class="row"><button type="submit" id="logAction">Add entry</button><button type="button" class="secondary" id="cancelEdit" hidden>Cancel edit</button></div></form>
+  <p id="hourMessage" role="status"></p>
+  <div class="stats" id="removeHourConfirmation" hidden>
+  <p id="removeHourPrompt"></p>
+  <div class="row"><button type="button" id="cancelRemoveHour" class="secondary">Keep entry</button><button type="button" id="confirmRemoveHour">Remove hours and note</button></div>
+  </div><div id="entries"></div>`;
+  const form=card.querySelector('form');
+  let editing=-1;
+  const cancel=card.querySelector('#cancelEdit');
+  const logAction=card.querySelector('#logAction');
+  const message=card.querySelector('#hourMessage');
+  const removal=card.querySelector('#removeHourConfirmation');
+  const keep=card.querySelector('#cancelRemoveHour');
+  let pendingRemoval=null;
+  function closeRemoval(){
+    removal.hidden=true;
+    pendingRemoval=null;
+  }
+  const reset=()=>{
+    editing=-1;
+    form.reset();
+    logAction.textContent='Add entry';
+    cancel.hidden=true;
+  };
+  cancel.onclick=()=>{reset();message.textContent='Edit canceled.';};
+  keep.onclick=()=>{
+    const trigger=pendingRemoval?.trigger;
+    closeRemoval();
+    trigger?.focus();
+  };
+  card.querySelector('#confirmRemoveHour').onclick=()=>{
+    const index=state.hours.indexOf(pendingRemoval?.entry);
+    closeRemoval();
+    if(index<0)return;
+    if(editing===index)reset();
+    else if(editing>index)editing--;
+    state.hours.splice(index,1);
+    save();
+    renderHours(card);
+    message.textContent='Entry removed. Hours and journal drafts have been updated.';
+    form.elements.date.focus();
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const data=new FormData(form);
+    const entry={date:data.get('date'),amount:Number(data.get('amount')),mode:data.get('mode'),note:data.get('note').trim(),early:data.has('early')};
+    if(!validEntry(entry)){message.textContent='Enter a valid date and hours in quarter-hour increments.';return;}
+    const otherHours=state.hours.reduce((sum,item,i)=>i!==editing&&item.date===entry.date?sum+item.amount:sum,0);
+    if(otherHours+entry.amount>24){message.textContent='A day cannot contain more than 24 hours.';return;}
+    if(editing<0)state.hours.push(entry);
+    else state.hours[editing]=entry;
+    message.textContent=eligible(entry)?'Entry saved.':'Entry saved for reference. This date is excluded from the eligible total.';
+    reset();
+    closeRemoval();
+    save();
+    renderHours(card);
+    form.elements.date.focus();
+  };
+  card.querySelector('#entries').onclick=event=>{
+    const button=event.target.closest('button[data-index]');
+    if(!button)return;
+    const index=Number(button.dataset.index);
+    const entry=state.hours[index];
+    if(!entry)return;
+    if(button.dataset.action==='remove'){
+      pendingRemoval={entry,trigger:button};
+      card.querySelector('#removeHourPrompt').textContent='Remove the '+entry.amount+' h entry on '+entry.date+' and its journal note?';
+      removal.hidden=false;
+      keep.focus();
+      return;
+    }
+    closeRemoval();
+    editing=index;
+    for(const field of ['date','amount','mode','note'])form.elements[field].value=entry[field];
+    form.elements.early.checked=entry.early;
+    logAction.textContent='Save changes';
+    cancel.hidden=false;
+    form.elements.date.focus();
+  };
+  renderHours(card);
+  return card;
+}
+function renderHours(card){
+  const totals=hourTotals();
+  card.querySelector('#hourStats').textContent=totals.total+' of 50 eligible hours · '+totals.onsite+' of 40 in person · '+totals.virtual+' eligible-date virtual hours logged (up to 10 count)'+
+    (totals.total>=25?' · Midpoint reached': '')+'.';
+  const daily=card.querySelector('#dailyHours');
+  daily.replaceChildren();
+  if(totals.days.size){
+    const table=node('table');
+    table.createCaption().textContent='Hours by work date';
+    const headings=table.createTHead().insertRow();
+    for(const title of ['Date','In person','Virtual','Logged','Counted']){
+      const heading=node('th',title);
+      heading.scope='col';
+      headings.append(heading);
+    }
+    const body=table.createTBody();
+    for(const [date,day] of [...totals.days].reverse()){
+      const row=body.insertRow();
+      const heading=node('th',date);
+      heading.scope='row';
+      row.append(heading);
+      for(const amount of [day.onsite,day.virtual,day.onsite+day.virtual,day.counted]){
+        row.insertCell().textContent=amount+' h';
+      }
+    }
+    daily.append(table,node('small','Counted hours reflect the project dates and early-work and virtual limits.'));
+  }
+  const list=card.querySelector('#entries');
+  list.replaceChildren();
+  const snapshot=state.hours.map((entry,index)=>({entry,index})).sort((a,b)=>b.entry.date.localeCompare(a.entry.date));
+  for(const {entry,index} of snapshot){
+    const item=node('div','','entry');
+    item.append(node('strong',entry.date+' · '+entry.amount+' h · '+(entry.mode==='onsite'?'In person':'Virtual')));
+    if(!eligible(entry))item.append(node('p','Excluded from eligible hours','error'));
+    if(entry.note)item.append(node('p',entry.note));
+    const actions=node('div','','row');
+    for(const action of ['edit','remove']){
+      const button=node('button',action==='edit'?'Edit':'Remove','secondary');
+      button.type='button';
+      button.dataset.action=action;
+      button.dataset.index=index;
+      actions.append(button);
+    }
+    item.append(actions);
+    list.append(item);
+  }
+}
+function googleSitesUrl(value){
+  if(typeof value!=='string'||value.length>2048)return '';
+  try{
+    const url=new URL(value.trim());
+    return url.protocol==='https:'&&url.hostname==='sites.google.com'&&!url.port&&!url.username&&!url.password&&url.pathname!=='/' ? url.href : '';
+  }catch{return '';}
+}
+function renderPortfolioLink(){
+  $('portfolioUrl').value=state.portfolioUrl;
+  $('openPortfolio').hidden=!state.portfolioUrl;
+  $('removePortfolio').hidden=!state.portfolioUrl;
+  if(state.portfolioUrl)$('openPortfolio').href=state.portfolioUrl;
+  else $('openPortfolio').removeAttribute('href');
+}
+$('portfolioLinkForm').onsubmit=event=>{
+  event.preventDefault();
+  const url=googleSitesUrl($('portfolioUrl').value);
+  if(!url){$('portfolioStatus').textContent='Enter the HTTPS link to your site on sites.google.com.';return;}
+  state.portfolioUrl=url;
+  save();
+  renderPortfolioLink();
+  $('portfolioStatus').textContent='Portfolio link saved.';
+};
+$('removePortfolio').onclick=()=>{
+  state.portfolioUrl='';
+  save();
+  renderPortfolioLink();
+  $('portfolioUrl').focus();
+  $('portfolioStatus').textContent='Portfolio link removed.';
+};
+function timeMinutes(time){
+  if(typeof time!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return NaN;
+  const [hours,minutes]=time.split(':').map(Number);
+  return hours*60+minutes;
+}
+function formatTime(time){
+  const [hours,minutes]=time.split(':').map(Number);
+  return (hours%12||12)+':'+String(minutes).padStart(2,'0')+(hours<12?' AM':' PM');
+}
+function formatHours(hours){
+  return String(Number(hours.toFixed(2)));
+}
+function plannedSession(day){
+  const range=day.start&&day.end ? formatTime(day.start)+'–'+formatTime(day.end)+' · ' : '';
+  return range+formatHours(day.hours)+' h · '+day.activity;
+}
+function validPlannedDay(day){
+  return day&&typeof day.id==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(day.id)&&validDate(day.date)&&
+    Number.isFinite(day.hours)&&day.hours>0&&day.hours<=24&&
+    (day.start===undefined&&day.end===undefined
+      ? Number.isInteger(day.hours*4)
+      : (timeMinutes(day.end)-timeMinutes(day.start))/60===day.hours)&&
+    typeof day.activity==='string'&&day.activity.trim().length>0&&day.activity.length<=200;
+}
+function orderedCalendar(days){
+  return [...days].sort((a,b)=>a.date.localeCompare(b.date)||(a.start||'').localeCompare(b.start||''));
+}
+function calendarText(days){
+  if(!days.length)return '';
+  const lines=orderedCalendar(days).map(day=>day.date+' · '+plannedSession(day));
+  return ['Proposal Calendar',...lines,'Total planned hours: '+formatHours(days.reduce((n,day)=>n+day.hours,0))].join('\n');
+}
+function calendarFile(days, now=new Date()){
+  const stamp=now.toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const escape=value=>value.replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/[,;]/g,'\\$&');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Flint Hill//Capstone Navigator//EN','CALSCALE:GREGORIAN','BEGIN:VTIMEZONE','TZID:America/New_York',
+    'BEGIN:DAYLIGHT','DTSTART:20070311T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','END:DAYLIGHT',
+    'BEGIN:STANDARD','DTSTART:20071104T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','END:STANDARD','END:VTIMEZONE'];
+  for(const day of orderedCalendar(days)){
+    const date=day.date.replaceAll('-','');
+    const times=day.start&&day.end
+      ? [ ['DTSTART',day.start],['DTEND',day.end] ].map(([property,time])=>property+';TZID=America/New_York:'+date+'T'+time.replace(':','')+'00')
+      : ['DTSTART;VALUE=DATE:'+date];
+    lines.push('BEGIN:VEVENT','UID:'+day.id+'@capstone-navigator','DTSTAMP:'+stamp,...times,
+      'SUMMARY:'+escape('Capstone · '+day.activity),'DESCRIPTION:'+escape('Planned hours: '+formatHours(day.hours)),'TRANSP:TRANSPARENT','END:VEVENT');
+  }
+  lines.push('END:VCALENDAR','');
+  const encoder=new TextEncoder();
+  return lines.map(line=>{
+    let result='', bytes=0;
+    for(const char of line){
+      const size=encoder.encode(char).length;
+      if(bytes+size>75){result+='\r\n ';bytes=1;}
+      result+=char;
+      bytes+=size;
+    }
+    return result;
+  }).join('\r\n');
+}
+function calendarMonths(days){
+  return [...new Set(days.map(day=>day.date.slice(0,7)))].sort();
+}
+function monthLabel(month){
+  return new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(month+'-01T00:00:00Z'));
+}
+function monthGrid(days,month){
+  const first=new Date(month+'-01T00:00:00Z');
+  const last=new Date(first);
+  last.setUTCMonth(last.getUTCMonth()+1,0);
+  const offset=first.getUTCDay();
+  const length=last.getUTCDate();
+  const cells=Array.from({length:Math.ceil((offset+length)/7)*7},(_,i)=>{
+    const day=i-offset+1;
+    return day>=1&&day<=length ? {day,entries:[]} : null;
+  });
+  for(const entry of orderedCalendar(days)){
+    if(entry.date.slice(0,7)===month)cells[offset+Number(entry.date.slice(-2))-1].entries.push(entry);
+  }
+  return cells;
+}
+function calendarImage(days,month){
+  const cells=monthGrid(days,month);
+  const canvas=node('canvas');
+  const context=canvas.getContext('2d');
+  if(!context)throw new Error('Image export unavailable');
+  const cellWidth=216;
+  const lineHeight=23;
+  function wrap(value){
+    context.font='19px system-ui, sans-serif';
+    const lines=[];
+    let line='';
+    for(const word of value.split(/\s+/)){
+      const candidate=line ? line+' '+word : word;
+      if(context.measureText(candidate).width<=cellWidth-24){line=candidate;continue;}
+      if(line)lines.push(line);
+      line='';
+      for(const character of word){
+        if(context.measureText(line+character).width>cellWidth-24){lines.push(line);line='';}
+        line+=character;
+      }
+    }
+    if(line)lines.push(line);
+    return lines;
+  }
+  const weeks=[];
+  for(let start=0;start<cells.length;start+=7){
+    const week=cells.slice(start,start+7).map(cell=>cell&&{
+      ...cell, blocks:cell.entries.map(entry=>wrap(plannedSession(entry)))
+    });
+    const height=Math.max(112,...week.map(cell=>cell ? 48+cell.blocks.reduce((n,lines)=>n+lines.length*lineHeight+8,0) : 0));
+    weeks.push({week,height});
+  }
+  canvas.width=cellWidth*7+48;
+  canvas.height=190+weeks.reduce((sum,row)=>sum+row.height,0);
+  function textAt(value,x,y,font,color='#18323b'){
+    context.font=font;
+    context.fillStyle=color;
+    context.fillText(value,x,y);
+  }
+  context.fillStyle='#fff';
+  context.fillRect(0,0,canvas.width,canvas.height);
+  context.fillStyle='#122c38';
+  context.fillRect(0,0,canvas.width,126);
+  textAt('FLINT HILL · CAPSTONE PROPOSAL CALENDAR',28,36,'bold 19px system-ui','#d9f1d3');
+  textAt(monthLabel(month),28,91,'48px Georgia','#fff');
+  const monthly=cells.reduce((sum,cell)=>sum+(cell?.entries.reduce((n,entry)=>n+entry.hours,0) || 0),0);
+  textAt(formatHours(monthly)+' planned hours this month',445,89,'23px system-ui','#fff');
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach((day,column)=>textAt(day,36+column*cellWidth,156,'bold 19px system-ui'));
+  let y=170;
+  for(const {week,height} of weeks){
+    week.forEach((cell,column)=>{
+      const x=24+column*cellWidth;
+      context.fillStyle=!cell?'#f0f2ef':cell.entries.length?'#e7f2e6':'#fff';
+      context.fillRect(x,y,cellWidth,height);
+      context.strokeStyle='#a8bcb2';
+      context.strokeRect(x,y,cellWidth,height);
+      if(!cell)return;
+      textAt(String(cell.day),x+12,y+28,'bold 22px system-ui');
+      let lineY=y+55;
+      for(const block of cell.blocks){
+        for(const line of block){
+          textAt(line,x+12,lineY,'19px system-ui');
+          lineY+=lineHeight;
+        }
+        lineY+=8;
+      }
+    });
+    y+=height;
+  }
+  return canvas;
+}
+function calendarPanel(){
+  const card=node('section','','card');
+  card.innerHTML='<h3>Proposal calendar</h3><p>Add the dates, start and end times (Eastern), and planned activities. The Navigator calculates planned hours from your time range. Keep logging completed hours separately in Log work and reflect.</p>'+
+    '<form><div class="row"><label class="field">Work date<input type="date" name="date" required></label><label class="field">Start time (Eastern)<input type="time" name="start" required></label><label class="field">End time (Eastern)<input type="time" name="end" required></label></div>'+
+    '<label class="field">Planned activity<input name="activity" maxlength="200" required></label><div class="row"><button type="submit">Add work date</button><button type="button" class="secondary" data-cancel hidden>Cancel edit</button></div></form>'+
+    '<p data-plan-status role="status"></p><div data-plan-list></div><div class="row" data-plan-exports hidden><button type="button" data-calendar-image>Download calendar image (.png)</button><label data-image-pages hidden>Calendar month<select data-image-page></select></label><button type="button" data-calendar-download>Download calendar (.ics)</button><button type="button" class="secondary" data-calendar-copy>Prepare calendar for portfolio</button></div>'+
+    '<p class="muted">Insert the PNG on your portfolio’s Organization page and add alt text. You can also paste the prepared schedule as text. To embed a calendar, import the .ics into a dedicated Google Calendar, then insert that calendar on Organization and check viewer access.</p><label class="field" data-plan-copy hidden>Copy this schedule<textarea readonly></textarea></label>';
+  const form=card.querySelector('form');
+  const submit=form.querySelector('button[type=submit]');
+  const cancel=card.querySelector('[data-cancel]');
+  const list=card.querySelector('[data-plan-list]');
+  const exports=card.querySelector('[data-plan-exports]');
+  const status=card.querySelector('[data-plan-status]');
+  const copy=card.querySelector('[data-plan-copy]');
+  const imagePages=card.querySelector('[data-image-pages]');
+  const imagePage=card.querySelector('[data-image-page]');
+  let editing='';
+  function resetForm(){
+    editing='';
+    form.reset();
+    submit.textContent='Add work date';
+    cancel.hidden=true;
+  }
+  function display(){
+    list.replaceChildren();
+    exports.hidden=!state.calendar.length;
+    const months=calendarMonths(state.calendar);
+    const selectedMonth=imagePage.value;
+    imagePages.hidden=months.length<=1;
+    imagePage.replaceChildren();
+    for(const month of months)imagePage.add(new Option(monthLabel(month),month));
+    if(months.includes(selectedMonth))imagePage.value=selectedMonth;
+    copy.hidden=true;
+    if(!state.calendar.length)return;
+    const total=state.calendar.reduce((n,day)=>n+day.hours,0);
+    list.append(node('p',formatHours(total)+' hours planned','stats'));
+    for(const day of orderedCalendar(state.calendar)){
+      const row=node('div','','entry');
+      row.append(node('p',day.date+' · '+plannedSession(day)));
+      const actions=node('div','','row');
+      const edit=node('button','Edit','secondary');
+      edit.onclick=()=>{
+        editing=day.id;
+        for(const field of ['date','start','end','activity'])form.elements[field].value=day[field]||'';
+        submit.textContent='Save changes';
+        cancel.hidden=false;
+        form.elements.date.focus();
+      };
+      const remove=node('button','Remove','secondary');
+      remove.onclick=()=>{
+        state.calendar=state.calendar.filter(item=>item.id!==day.id);
+        if(editing===day.id)resetForm();
+        save();
+        display();
+        status.textContent='Planned work entry removed.';
+        form.elements.date.focus();
+      };
+      actions.append(edit,remove);
+      row.append(actions);
+      list.append(row);
+    }
+  }
+  cancel.onclick=resetForm;
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const data=new FormData(form);
+    const start=data.get('start');
+    const end=data.get('end');
+    const hours=(timeMinutes(end)-timeMinutes(start))/60;
+    const day={id:editing||crypto.randomUUID(),date:data.get('date'),start,end,hours,activity:data.get('activity').trim()};
+    if(!validPlannedDay(day)){status.textContent='Enter a date, an end time after the start time on the same day, and an activity.';return;}
+    const others=state.calendar.filter(item=>item.id!==day.id);
+    const daily=others.reduce((n,item)=>n+(item.date===day.date?item.hours:0),day.hours);
+    if(daily>24||others.length>=2000){status.textContent='A date can have up to 24 planned hours. The calendar can hold up to 2,000 entries.';return;}
+    state.calendar=[...others,day];
+    save();
+    resetForm();
+    display();
+    status.textContent=day.date==='2027-05-25'?'Saved. May 25 is excluded from capstone hours.':'Planned work entry saved.';
+  };
+  card.querySelector('[data-calendar-copy]').onclick=()=>{
+    const output=copy.querySelector('textarea');
+    output.value=calendarText(state.calendar);
+    copy.hidden=false;
+    output.focus();
+    output.select();
+  };
+  card.querySelector('[data-calendar-image]').onclick=()=>{
+    try{
+      const month=imagePage.value;
+      calendarImage(state.calendar,month).toBlob(blob=>{
+        if(!blob){status.textContent='The calendar image could not be created.';return;}
+        const link=node('a');
+        const url=URL.createObjectURL(blob);
+        link.href=url;
+        link.download='capstone-proposal-calendar-'+month+'.png';
+        card.append(link);
+        link.click();
+        link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+        status.textContent='Calendar image download requested. Check your browser downloads.';
+      },'image/png');
+    }catch{status.textContent='Image export is unavailable in this browser.';}
+  };
+  card.querySelector('[data-calendar-download]').onclick=()=>{
+    const link=node('a');
+    const url=URL.createObjectURL(new Blob([calendarFile(state.calendar)],{type:'text/calendar;charset=utf-8'}));
+    link.href=url;
+    link.download='capstone-proposal-calendar.ics';
+    card.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    status.textContent='Calendar download requested. Check your browser downloads.';
+  };
+  display();
+  return card;
+}
+function validate(candidate){
+  if(!candidate||candidate.version!==1||!Array.isArray(candidate.hours)||candidate.hours.length>2000||
+    !candidate.hours.every(validEntry)||!candidate.done||!candidate.notes)throw new Error('Backup format');
+  const clean=blank();
+  clean.hours=candidate.hours;
+  clean.presentation=presentationInstant(candidate.presentation) ? candidate.presentation : "";
+  clean.portfolioUrl=googleSitesUrl(candidate.portfolioUrl);
+  if(candidate.calendar!==undefined){
+    if(!Array.isArray(candidate.calendar)||candidate.calendar.length>2000||!candidate.calendar.every(validPlannedDay))throw new Error('Calendar backup format');
+    clean.calendar=candidate.calendar;
+  }
+  for(const stage of stages){
+    stage.tasks.forEach((_,i)=>{const id=taskId(stage,i);clean.done[id]=candidate.done[id]===true;});
+    for(const [id,,options] of stage.fields){
+      const value=candidate.notes[id];
+      if(typeof value==='string'&&(!options||options.includes(value)))clean.notes[id]=value.slice(0,5000);
+    }
+  }
+  return clean;
+}
+$('jump').onclick=()=>{const step=firstStep();if(step)showStage(step.stage.id,true);};
+$('direct').href=location.href.split('#')[0];
+$('direct').hidden=window.top===window.self;
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+  const link=node('a');
+  link.href=url;
+  link.download='capstone-2027-backup.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('backupStatus').textContent='Backup requested. Check your browser downloads.';
+};
+function setResetConfirmation(open){
+  $('resetConfirmation').hidden=!open;
+  $('resetProgress').setAttribute('aria-expanded',String(open));
+  $(open?'cancelReset':'resetProgress').focus();
+}
+$('resetProgress').onclick=()=>setResetConfirmation($('resetConfirmation').hidden);
+$('cancelReset').onclick=()=>setResetConfirmation(false);
+$('confirmReset').onclick=()=>{
+  state=blank();
+  $('portfolioStatus').textContent='';
+  active=stages[0].id;
+  save();
+  render();
+  setResetConfirmation(false);
+  $('backupStatus').textContent='Progress reset in this browser view.';
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async event=>{
+  const file=event.target.files[0];
+  event.target.value='';
+  if(!file)return;
+  try{
+    if(file.size>5000000)throw new Error('Too large');
+    const next=validate(JSON.parse(await file.text()));
+    if(!confirm('Replace the current planner with this backup?'))return;
+    state=next;
+    save();
+    render();
+    $('backupStatus').textContent='Backup restored.';
+  }catch{$('backupStatus').textContent='That file could not be read as a Capstone Navigator backup.';}
+};
+render();
+</script>
+</body>
+</html>
